@@ -9,104 +9,158 @@ interface Props {
   onEnter: () => void
 }
 
-const geometricPattern = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23b99a51' stroke-width='1' opacity='.78'%3E%3Cpath d='M38 1 51 14 38 27 25 14 38 1Zm0 21 16 16-16 16-16-16 16-16Zm0 27 13 13-13 13-13-13 13-13ZM1 38l13-13 13 13-13 13L1 38Zm48 0 13-13 13 13-13 13-13-13Z'/%3E%3Cpath d='M14 1v74M62 1v74M1 14h74M1 62h74M14 14l48 48M62 14 14 62' opacity='.55'/%3E%3Ccircle cx='38' cy='38' r='5'/%3E%3C/g%3E%3C/svg%3E")`
-
+/**
+ * Formal ivory-and-gold welcome card, proportioned to follow the supplied
+ * reference while keeping the invitation copy readable on desktop and mobile.
+ */
 export default function WelcomeScreen({ config, onEnter }: Props) {
-  const [hovered, setHovered] = useState(false)
-  const [clicked, setClicked] = useState(false)
+  const [isEntering, setIsEntering] = useState(false)
 
-  const handleClick = () => {
-    if (clicked) return
-    setClicked(true)
-    window.setTimeout(onEnter, 250)
+  const handleEnter = () => {
+    if (isEntering) return
+    setIsEntering(true)
+    window.setTimeout(onEnter, 260)
   }
 
   return (
     <motion.main
-      className="fixed inset-0 z-50 overflow-hidden bg-[#f7f5ef] text-[#927344]"
-      exit={{ opacity: 0, scale: 1.025 }}
-      transition={{ duration: 0.5, ease: 'easeInOut' }}
+      className="fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-[#f4f2eb] text-[#927344]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, scale: 1.015 }}
+      transition={{ duration: 0.55, ease: 'easeOut' }}
     >
-      {/* Gold Islamic geometric border */}
-      <div className="absolute inset-[clamp(12px,3.2vw,38px)] rounded-[3px]" style={{ backgroundImage: geometricPattern, backgroundSize: '76px 76px' }} />
-      <div className="absolute inset-[clamp(12px,3.2vw,38px)] border border-[#c6a65d]/80 pointer-events-none" />
+      <div className="relative flex min-h-[100svh] w-full items-center justify-center px-3 py-7 sm:px-6 sm:py-8">
+        {/* Geometric gold paper border */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3 inset-y-4 sm:inset-x-6 sm:inset-y-7"
+          style={{
+            backgroundColor: '#f8f6ed',
+            backgroundImage: `
+              linear-gradient(45deg, transparent 46%, rgba(190,157,91,.62) 47%, rgba(190,157,91,.62) 49%, transparent 50%),
+              linear-gradient(-45deg, transparent 46%, rgba(190,157,91,.62) 47%, rgba(190,157,91,.62) 49%, transparent 50%),
+              linear-gradient(0deg, transparent 48%, rgba(190,157,91,.38) 49%, rgba(190,157,91,.38) 50%, transparent 51%),
+              linear-gradient(90deg, transparent 48%, rgba(190,157,91,.38) 49%, rgba(190,157,91,.38) 50%, transparent 51%)`,
+            backgroundSize: '34px 34px',
+            border: '1px solid rgba(190,157,91,.78)',
+          }}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 inset-y-4 sm:inset-x-6 sm:inset-y-7 bg-[radial-gradient(circle_at_17px_17px,transparent_0_5px,rgba(190,157,91,.55)_5.5px,transparent_6.5px)] [background-size:34px_34px]" />
 
-      {/* Warm ivory arch-shaped invitation panel */}
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f0d98d" />
-            <stop offset=".48" stopColor="#b88a3e" />
-            <stop offset="1" stopColor="#e5ca7b" />
-          </linearGradient>
-          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
-            <feGaussianBlur stdDeviation="5" />
-          </filter>
-        </defs>
-        <path d="M35 650V500 Q35 455 72 432 L111 408 Q83 370 111 333 L133 303 Q99 270 117 225 L137 165 Q143 137 177 133 L265 118 Q298 76 348 91 Q365 20 500 18 Q635 20 652 91 Q702 76 735 118 L823 133 Q857 137 863 165 L883 225 Q901 270 867 303 L889 333 Q917 370 889 408 L928 432 Q965 455 965 500V650Z" fill="#8c713d" opacity=".15" filter="url(#softShadow)" transform="translate(0 5)" />
-        <path d="M35 650V500 Q35 455 72 432 L111 408 Q83 370 111 333 L133 303 Q99 270 117 225 L137 165 Q143 137 177 133 L265 118 Q298 76 348 91 Q365 20 500 18 Q635 20 652 91 Q702 76 735 118 L823 133 Q857 137 863 165 L883 225 Q901 270 867 303 L889 333 Q917 370 889 408 L928 432 Q965 455 965 500V650Z" fill="#fbf9f0" stroke="url(#archGold)" strokeWidth="5" />
-      </svg>
-
-      {/* Content */}
-      <div className="relative z-10 flex h-full w-full flex-col items-center px-5 text-center">
-        <motion.div
-          className="mt-[clamp(25px,6vh,58px)] flex flex-col items-center"
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: 'easeOut' }}
-        >
-          <p className="font-arabic text-[clamp(3.1rem,8vw,5.8rem)] leading-[1.05] text-[#d8b84f] drop-shadow-[0_2px_1px_rgba(150,112,37,.15)]" dir="rtl">
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </p>
-          <div className="mt-2 flex items-center gap-3 text-[#c5a35b]">
-            <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c5a35b]" />
-            <span className="text-sm">✧</span>
-            <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#c5a35b]" />
-          </div>
-        </motion.div>
-
-        <motion.section
-          className="mt-[clamp(12px,3.3vh,30px)] flex w-full max-w-3xl flex-col items-center"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.9, ease: 'easeOut' }}
-        >
-          <p className="font-body text-[clamp(.92rem,2.3vw,1.55rem)] italic uppercase tracking-[.035em] text-[#94794e]">
-            With the blessings of Almighty Allah
-          </p>
-          <p className="mt-1 font-body text-[clamp(1.05rem,2.5vw,1.7rem)] italic text-[#94794e]">
-            Wedding Invitation
-          </p>
-
-          <h1 className="mt-2 font-serif-display text-[clamp(1.35rem,3.3vw,2.05rem)] font-semibold uppercase leading-tight tracking-[.015em] text-[#987443]">
-            {config.groom.name}
-          </h1>
-          <p className="my-1 font-serif-display text-[clamp(1.25rem,2.8vw,1.8rem)] text-[#987443]">&amp;</p>
-          <h2 className="font-serif-display text-[clamp(1.35rem,3.3vw,2.05rem)] font-semibold uppercase leading-tight tracking-[.015em] text-[#987443]">
-            {config.bride.name}
-          </h2>
-
-          <p className="mt-3 font-body text-[clamp(.68rem,1.35vw,.88rem)] italic uppercase tracking-wide text-[#9a825e]">
-            Request the honour of your presence
-          </p>
-          <p className="font-body text-[clamp(.65rem,1.25vw,.84rem)] italic uppercase tracking-wide text-[#9a825e]">
-            to celebrate their joyous wedding celebration
-          </p>
-
-          <motion.button
-            type="button"
-            onClick={handleClick}
-            onHoverStart={() => setHovered(true)}
-            onHoverEnd={() => setHovered(false)}
-            whileHover={{ y: -2, scale: 1.025 }}
-            whileTap={{ scale: 0.97 }}
-            disabled={clicked}
-            className="mt-5 rounded-full px-10 py-3.5 font-body text-base italic text-white shadow-[0_5px_16px_rgba(154,117,66,.18)] transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a9874c] disabled:cursor-wait"
-            style={{ background: hovered ? 'linear-gradient(135deg,#b98d5b,#d4b083)' : 'linear-gradient(135deg,#c9a477,#d9b58a)' }}
+        {/* Main invitation-shaped panel */}
+        <section className="relative z-10 my-auto flex min-h-[680px] w-full max-w-[1120px] flex-col items-center justify-start overflow-hidden px-5 pb-10 pt-8 text-center sm:min-h-[720px] sm:px-12 sm:pt-10 md:px-20">
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 1120 820"
+            preserveAspectRatio="none"
           >
-            {clicked ? 'Opening Invitation…' : 'View Invitation'}
-          </motion.button>
-        </motion.section>
+            <path
+              d="M18 250 L105 207 Q112 195 116 171 Q121 137 163 132 L315 111 Q345 100 365 75 Q405 20 560 20 Q715 20 755 75 Q775 100 805 111 L957 132 Q999 137 1004 171 Q1008 195 1015 207 L1102 250 L1060 286 L1090 323 L1057 354 L1090 390 L1058 426 L1090 464 L1102 485 L1102 802 Q1102 812 1092 812 L28 812 Q18 812 18 802 L18 485 L30 464 L63 426 L30 390 L63 354 L30 323 L60 286 Z"
+              fill="#fbf9f1"
+              stroke="#c6a45c"
+              strokeWidth="3.2"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              d="M30 253 L113 214 M1090 253 L1007 214 M30 477 L75 447 M1090 477 L1045 447"
+              stroke="#d8c18b"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          <div className="relative z-10 flex w-full max-w-[760px] flex-col items-center">
+            {/* Arabic calligraphy */}
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.7 }}
+              className="mb-4 flex min-h-[104px] w-full items-center justify-center sm:mb-5 sm:min-h-[132px]"
+            >
+              <p
+                lang="ar"
+                dir="rtl"
+                className="font-arabic whitespace-nowrap text-[clamp(2.55rem,8.4vw,6.2rem)] leading-[1.25] text-[#d2b24f] [text-shadow:0_1px_0_rgba(255,255,255,.8)]"
+              >
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              </p>
+            </motion.div>
+
+            <div className="mb-3 flex w-full items-center justify-center gap-3 sm:mb-4">
+              <span className="h-px w-10 bg-[#c8aa69] sm:w-16" />
+              <span className="text-[11px] text-[#c4a45e]">✦</span>
+              <span className="h-px w-10 bg-[#c8aa69] sm:w-16" />
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.65 }}
+              className="font-body text-[clamp(.78rem,2.2vw,1.25rem)] font-medium uppercase leading-relaxed tracking-[.075em] text-[#927b53]"
+            >
+              With the blessings of Almighty Allah
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.65 }}
+              className="mt-2 font-body text-[clamp(1.1rem,3vw,1.8rem)] italic leading-tight text-[#9b8052]"
+            >
+              Wedding Invitation
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.7 }}
+              className="mt-5 flex w-full flex-col items-center sm:mt-6"
+            >
+              <h1 className="font-body max-w-full text-balance text-[clamp(1.45rem,4.2vw,2.65rem)] font-semibold uppercase leading-[1.15] tracking-[.025em] text-[#92703d]">
+                {config.groom.name}
+              </h1>
+              <span className="my-2 font-body text-[clamp(1.35rem,3vw,1.8rem)] italic leading-none text-[#a98950] sm:my-3">&amp;</span>
+              <h2 className="font-body max-w-full text-balance text-[clamp(1.4rem,4vw,2.55rem)] font-semibold uppercase leading-[1.15] tracking-[.025em] text-[#92703d]">
+                {config.bride.name}
+              </h2>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7, duration: 0.7 }}
+              className="mt-5 sm:mt-6"
+            >
+              <p className="font-body text-[clamp(.66rem,1.65vw,.94rem)] uppercase leading-[1.65] tracking-[.045em] text-[#9a896a]">
+                Request the honour of your presence<br />
+                to celebrate their joyous wedding celebration
+              </p>
+            </motion.div>
+
+            <motion.button
+              type="button"
+              onClick={handleEnter}
+              disabled={isEntering}
+              whileHover={{ y: -2, boxShadow: '0 10px 24px rgba(157,119,62,.24)' }}
+              whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.85, duration: 0.6 }}
+              className="mt-5 inline-flex min-h-[52px] min-w-[190px] items-center justify-center rounded-full border border-[#c7a36d] bg-gradient-to-r from-[#c8a477] to-[#d5b48a] px-9 py-3 font-body text-[1.05rem] font-semibold italic text-[#fffaf0] shadow-[0_5px_14px_rgba(157,119,62,.15)] transition disabled:cursor-wait disabled:opacity-70 sm:mt-6 sm:min-h-[56px] sm:min-w-[205px]"
+            >
+              {isEntering ? 'Opening Invitation…' : 'View Invitation'}
+            </motion.button>
+          </div>
+        </section>
+
+        {config.musicUrl && (
+          <div className="absolute bottom-7 left-7 z-20 text-[#b59658]" aria-label="Music will be available after entering">
+            <span aria-hidden="true">♫</span>
+          </div>
+        )}
       </div>
     </motion.main>
   )
