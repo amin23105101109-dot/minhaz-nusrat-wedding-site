@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useState } from 'react'
@@ -9,143 +10,296 @@ interface Props {
   onEnter: () => void
 }
 
-/**
- * Reference-led welcome cover for the Antor & Nuri invitation.
- * Keep the cover deliberately calm: ivory paper, fine gold geometry,
- * a symmetrical ornamental arch and a single clear invitation action.
- */
-export default function WelcomeScreen({ config, onEnter }: Props) {
-  const [entered, setEntered] = useState(false)
+const seededValue = (index: number) => {
+  const value = Math.sin(index * 12.9898) * 43758.5453
+  return value - Math.floor(value)
+}
 
-  const handleEnter = () => {
-    if (entered) return
-    setEntered(true)
-    window.setTimeout(onEnter, 250)
+// Floating petal component
+function Petal({ delay, x, size, duration, color, driftX, rotateOffset }: {
+  delay: number; x: number; size: number; duration: number; color: string; driftX: number; rotateOffset: number
+}) {
+  return (
+    <motion.div
+      className="absolute pointer-events-none select-none"
+      style={{ left: `${x}%`, top: -20, fontSize: size, opacity: 0 }}
+      animate={{
+        y: ['0vh', '110vh'],
+        rotate: [0, 360 + rotateOffset],
+        x: [0, driftX],
+        opacity: [0, 0.8, 0.7, 0],
+      }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: 'linear',
+      }}
+    >
+      {color}
+    </motion.div>
+  )
+}
+
+const PETALS = Array.from({ length: 20 }, (_, i) => {
+  const seedA = seededValue(i + 7)
+  const seedB = seededValue(i + 11)
+  const seedC = seededValue(i + 19)
+
+  return {
+    id: i,
+    delay: i * 0.6,
+    x: seedA * 100,
+    size: 14 + seedB * 14,
+    duration: 7 + seedC * 6,
+    color: ['✦', '❖', '۞', '✧', '❈'][Math.floor(seedA * 5)],
+    driftX: (seedB - 0.5) * 80,
+    rotateOffset: seedC * 360,
+  }
+})
+
+// Floating particle dot
+function Particle({ delay, x, y, duration, driftY }: { delay: number; x: number; y: number; duration: number; driftY: number }) {
+  return (
+    <motion.div
+      className="absolute w-1 h-1 rounded-full pointer-events-none"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        background: 'radial-gradient(circle, #E8C96B, #D4A017)',
+        opacity: 0,
+      }}
+      animate={{
+        opacity: [0, 0.7, 0],
+        scale: [0.5, 1.5, 0.5],
+        y: [0, driftY, 0],
+      }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: 'easeInOut',
+      }}
+    />
+  )
+}
+
+const PARTICLES = Array.from({ length: 30 }, (_, i) => {
+  const seedA = seededValue(i + 3)
+  const seedB = seededValue(i + 17)
+
+  return {
+    id: i,
+    delay: i * 0.3,
+    x: seedA * 100,
+    y: seedB * 100,
+    duration: 3 + seededValue(i + 29) * 2,
+    driftY: -30 - seededValue(i + 41) * 20,
+  }
+})
+
+export default function WelcomeScreen({ config, onEnter }: Props) {
+  const [hovered, setHovered] = useState(false)
+  const [clicked, setClicked] = useState(false)
+
+  const handleClick = () => {
+    if (clicked) return
+    setClicked(true)
+    setTimeout(onEnter, 300)
   }
 
   return (
-    <motion.main
-      className="fixed inset-0 z-50 overflow-hidden bg-[#f7f5ec] text-[#8f713d]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.015 }}
-      transition={{ duration: 0.45 }}
-      aria-label="Wedding invitation welcome page"
+    <motion.div
+      className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden"
+      style={{
+        background: 'linear-gradient(160deg, #092f27 0%, #104638 24%, #0b382f 52%, #06271f 78%, #041c17 100%)',
+      }}
+      exit={{ opacity: 0, scale: 1.1 }}
+      transition={{ duration: 0.6, ease: 'easeInOut' }}
     >
-      {/* Fine Islamic geometric field and the symmetrical invitation arch. */}
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1200 800"
-        preserveAspectRatio="none"
-        aria-hidden="true"
+      {/* Background texture overlay */}
+      <div
+        className="absolute inset-0 opacity-25"
+        style={{
+          backgroundImage: `radial-gradient(ellipse at 20% 50%, rgba(212,160,23,0.15) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 50%, rgba(212,160,23,0.12) 0%, transparent 60%),
+            radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.2) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 100%, rgba(212,160,23,0.16) 0%, transparent 50%)`,
+        }}
+      />
+
+      {/* Minimal mosque motif */}
+      <div className="absolute top-12 left-1/2 -translate-x-1/2 opacity-60 z-0">
+        <svg width="180" height="110" viewBox="0 0 180 110" fill="none" aria-hidden="true">
+          <path d="M35 74V47c0-12 10-22 22-22h18c12 0 22 10 22 22v27M83 74V38c0-10 8-18 18-18h11c10 0 18 8 18 18v36M24 74h132" stroke="rgba(212,160,23,0.64)" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M75 39c0-10 8-18 18-18s18 8 18 18v7H75v-7Z" fill="rgba(230,201,131,0.16)" stroke="rgba(212,160,23,0.7)" strokeWidth="2" />
+          <path d="M57 74V52c0-8 6-14 14-14h10v36H57Z" fill="rgba(212,160,23,0.08)" />
+          <path d="M111 74V52c0-8-6-14-14-14h-10v36h24Z" fill="rgba(212,160,23,0.08)" />
+          <path d="M90 17v-8M78 22h24" stroke="rgba(212,160,23,0.72)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M62 82h56" stroke="rgba(212,160,23,0.56)" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </div>
+
+      {/* Decorative corner ornaments */}
+      <div className="absolute top-4 left-4 text-[#E9C670] text-2xl opacity-70 select-none">❧</div>
+      <div className="absolute top-4 right-4 text-[#E9C670] text-2xl opacity-70 rotate-y-180 select-none" style={{transform:'scaleX(-1)'}}>❧</div>
+      <div className="absolute bottom-4 left-4 text-[#E9C670] text-2xl opacity-70 select-none" style={{transform:'scaleY(-1)'}}>❧</div>
+      <div className="absolute bottom-4 right-4 text-[#E9C670] text-2xl opacity-70 select-none" style={{transform:'scale(-1)'}}>❧</div>
+
+      {/* Floating particles */}
+      {PARTICLES.map((p) => (
+        <Particle key={p.id} {...p} />
+      ))}
+
+      {/* Falling petals */}
+      {PETALS.map((p) => (
+        <Petal key={p.id} {...p} />
+      ))}
+
+      {/* Top text */}
+      <motion.div
+        className="text-center mb-10 z-10"
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 1, ease: 'easeOut' }}
       >
-        <defs>
-          <pattern id="welcome-islamic-grid" width="54" height="54" patternUnits="userSpaceOnUse">
-            <path d="M27 1 53 27 27 53 1 27Z M27 1V53 M1 27H53 M8 8 46 46 M46 8 8 46" fill="none" stroke="#c8ad69" strokeWidth="0.8" opacity=".72" />
-            <path d="M27 10 44 27 27 44 10 27Z M27 17 37 27 27 37 17 27Z" fill="none" stroke="#c8ad69" strokeWidth="0.7" opacity=".72" />
-            <circle cx="27" cy="27" r="3" fill="none" stroke="#c8ad69" strokeWidth=".8" />
-            <path d="M0 0 10 0 0 10ZM54 0 44 0 54 10ZM0 54 10 54 0 44ZM54 54 44 54 54 44Z" fill="none" stroke="#c8ad69" strokeWidth=".65" opacity=".7" />
-          </pattern>
-          <linearGradient id="welcome-gold-line" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#b58e43" />
-            <stop offset=".5" stopColor="#dfc77e" />
-            <stop offset="1" stopColor="#a9843d" />
-          </linearGradient>
-        </defs>
+        <p className="font-arabic text-[#F4E0A3] text-3xl md:text-4xl mb-2 leading-none">
+          آپ کو دعوت ہے
+        </p>
+        <div className="flex items-center justify-center gap-3">
+          <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#D4A017]" />
+          <span className="text-[#E9C670] text-lg">✦</span>
+          <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#D4A017]" />
+        </div>
+      </motion.div>
 
-        <rect x="28" y="28" width="1144" height="744" fill="none" stroke="#c5a65c" strokeWidth="1" opacity=".85" />
-        <rect x="29" y="29" width="1142" height="742" fill="url(#welcome-islamic-grid)" opacity=".92" />
-        {/* Warm paper arch; the path is mirrored around the centre line. */}
-        <path
-          d="M600 4 C535 4 485 29 456 75 C425 79 396 99 379 130 C337 121 292 130 266 159 C231 161 205 180 194 213 C180 253 195 290 220 315 L174 355 L201 388 C160 415 145 457 168 493 L119 521 C78 545 48 579 48 628 L48 800 L1152 800 L1152 628 C1152 579 1122 545 1081 521 L1032 493 C1055 457 1040 415 999 388 L1026 355 L980 315 C1005 290 1020 253 1006 213 C995 180 969 161 934 159 C908 130 863 121 821 130 C804 99 775 79 744 75 C715 29 665 4 600 4Z"
-          fill="#fbfaf3"
-          stroke="url(#welcome-gold-line)"
-          strokeWidth="5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M600 15 C539 15 493 38 465 82 M600 15 C661 15 707 38 735 82"
-          fill="none" stroke="#e2cd91" strokeWidth="1.4" opacity=".9"
-        />
-      </svg>
+      {/* Main Welcome Circle */}
+      <motion.div
+        className="relative z-10 flex flex-col items-center"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.5, duration: 1, ease: [0.34, 1.56, 0.64, 1] }}
+      >
+        {/* Outer glow rings */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          {[180, 210, 240].map((size, i) => (
+            <motion.div
+              key={i}
+              className="absolute rounded-full border border-[#D4A017] opacity-20"
+              style={{ width: size, height: size }}
+              animate={{ scale: [1, 1.06, 1], opacity: [0.15, 0.3, 0.15] }}
+              transition={{ duration: 2.5 + i * 0.5, delay: i * 0.3, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          ))}
+        </div>
 
-      {/* Content sits on a fixed, centred typographic axis. */}
-      <section className="absolute inset-x-0 top-[5.5%] z-10 mx-auto flex w-[min(90%,760px)] flex-col items-center text-center sm:top-[6.5%]">
-        <motion.p
-          className="welcome-arabic mb-[clamp(8px,2.4vh,22px)] whitespace-nowrap text-[clamp(38px,7.5vw,94px)] leading-[1.35] text-[#d3b34f]"
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.12, duration: 0.65 }}
-          lang="ar"
-          dir="rtl"
+        {/* Ripple effect on hover */}
+        {hovered && (
+          <motion.div
+            className="absolute rounded-full border-2 border-[#E8C96B]"
+            style={{ width: 160, height: 160 }}
+            initial={{ scale: 1, opacity: 0.6 }}
+            animate={{ scale: 2, opacity: 0 }}
+            transition={{ duration: 1, repeat: Infinity }}
+          />
+        )}
+
+        {/* Main circle button */}
+        <motion.button
+          onClick={handleClick}
+          onHoverStart={() => setHovered(true)}
+          onHoverEnd={() => setHovered(false)}
+          whileTap={{ scale: 0.95 }}
+          className="relative w-40 h-40 md:w-48 md:h-48 rounded-full cursor-pointer select-none focus:outline-none"
+          style={{
+            background: 'linear-gradient(145deg, rgba(212,160,23,0.18), rgba(170,120,40,0.26))',
+            border: '2px solid rgba(233,198,112,0.78)',
+            boxShadow: hovered
+              ? '0 0 60px rgba(212,160,23,0.8), 0 0 120px rgba(212,160,23,0.4), inset 0 0 40px rgba(212,160,23,0.12)'
+              : '0 0 30px rgba(212,160,23,0.5), 0 0 60px rgba(212,160,23,0.2), inset 0 0 20px rgba(212,160,23,0.08)',
+          }}
+          animate={{
+            boxShadow: [
+              '0 0 30px rgba(212,160,23,0.5), 0 0 60px rgba(212,160,23,0.2)',
+              '0 0 50px rgba(212,160,23,0.8), 0 0 100px rgba(212,160,23,0.4)',
+              '0 0 30px rgba(212,160,23,0.5), 0 0 60px rgba(212,160,23,0.2)',
+            ],
+          }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+          aria-label="Enter Wedding Invitation"
         >
-          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-        </motion.p>
+          {/* Inner decorative ring */}
+          <div
+            className="absolute inset-3 rounded-full"
+            style={{ border: '1px solid rgba(233,198,112,0.55)' }}
+          />
 
-        <motion.div
-          className="flex w-full flex-col items-center"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.65 }}
-        >
-          <p className="welcome-italic text-[clamp(13px,2.05vw,25px)] uppercase leading-tight tracking-[0.035em] text-[#927d55]">
-            With the blessings of Almighty Allah
-          </p>
-          <p className="welcome-italic mt-[clamp(5px,1.1vh,11px)] text-[clamp(17px,2.6vw,31px)] italic leading-tight text-[#927d55]">
-            Wedding Invitation
-          </p>
-
-          <div className="mt-[clamp(9px,1.7vh,17px)] flex w-full flex-col items-center gap-[clamp(3px,.7vh,8px)]">
-            <h1 className="welcome-display max-w-full text-[clamp(22px,3.25vw,39px)] font-semibold uppercase leading-[1.08] tracking-[0.015em] text-[#94713c]">
-              {config.groom.name}
-            </h1>
-            <span className="welcome-display text-[clamp(21px,2.9vw,34px)] leading-none text-[#94713c]">&amp;</span>
-            <h2 className="welcome-display max-w-full text-[clamp(22px,3.25vw,39px)] font-semibold uppercase leading-[1.08] tracking-[0.015em] text-[#94713c]">
-              {config.bride.name}
-            </h2>
+          {/* Text content */}
+          <div className="flex flex-col items-center justify-center h-full gap-1.5">
+            <span className="text-[#F5D98B] text-sm font-arabic tracking-[0.08em]">بِسْمِ</span>
+            <span className="text-[#F8F2DF] text-lg tracking-[0.3em] font-serif-display font-light">
+              WELCOME
+            </span>
+            <div className="w-8 h-px bg-[#E9C670] my-1 opacity-70" />
+            <div className="flex items-center gap-3">
+              <span className="text-[#F5D98B] text-base">☪</span>
+              <span className="text-[#D62B2B] text-2xl leading-none drop-shadow-[0_0_10px_rgba(214,43,43,0.6)]">♥</span>
+              <span className="text-[#F5D98B] text-base">☪</span>
+            </div>
           </div>
+        </motion.button>
 
-          <p className="welcome-italic mt-[clamp(12px,2.1vh,21px)] text-[clamp(10px,1.45vw,16px)] uppercase leading-[1.45] tracking-[0.025em] text-[#9c8965]">
-            Request the honour of your presence<br />
-            to celebrate their joyous wedding celebration
-          </p>
+        {/* Tap to enter text */}
+        <motion.p
+          className="mt-8 text-[#F4E0A3] font-body tracking-widest text-sm uppercase"
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          ✦ Tap to Enter ✦
+        </motion.p>
+      </motion.div>
 
-          <motion.button
-            type="button"
-            onClick={handleEnter}
-            disabled={entered}
-            whileHover={{ y: -2, boxShadow: '0 8px 22px rgba(151,112,53,.2)' }}
-            whileTap={{ scale: 0.98 }}
-            className="welcome-italic mt-[clamp(13px,2.2vh,22px)] inline-flex min-h-[clamp(43px,6.2vh,58px)] min-w-[clamp(155px,19vw,205px)] items-center justify-center rounded-full border border-[#c5a36c] bg-gradient-to-r from-[#c6a477] to-[#d5b58a] px-8 text-[clamp(14px,1.65vw,18px)] font-semibold italic text-[#fffaf0] shadow-[0_4px_12px_rgba(151,112,53,.12)] transition disabled:cursor-default"
-            aria-label="View wedding invitation"
+      {/* Couple names below */}
+      <motion.div
+        className="text-center mt-10 z-10"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 1, ease: 'easeOut' }}
+      >
+        <div className="flex items-center justify-center gap-3">
+          <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#D4A017]" />
+          <span className="text-[#E9C670] text-lg">✦</span>
+          <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#D4A017]" />
+        </div>
+        <p className="font-script text-[#F8F2DF] text-3xl md:text-4xl mt-3">
+          {config.groom.shortName} & {config.bride.shortName}
+        </p>
+        <p className="font-body text-[#F5D98B] text-sm tracking-widest mt-2 uppercase">
+          {config.weddingDate}
+        </p>
+      </motion.div>
+
+      {/* Music button (corner) */}
+      <motion.div
+        className="absolute bottom-6 left-6 z-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+      >
+        {config.musicUrl && (
+          <button
+            className="w-10 h-10 rounded-full flex items-center justify-center text-[#D4A017] text-lg"
+            style={{
+              background: 'rgba(169,198,171,0.12)',
+              border: '1px solid rgba(169,198,171,0.35)',
+            }}
+            aria-label="Music will play after entering"
+            title="Music will play after you enter"
           >
-            {entered ? 'Opening Invitation…' : 'View Invitation'}
-          </motion.button>
-        </motion.div>
-      </section>
-
-      <style jsx>{`
-        .welcome-arabic {
-          font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif;
-          font-weight: 700;
-          text-shadow: 0 1px 0 rgba(255,255,255,.7);
-        }
-        .welcome-display {
-          font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-        }
-        .welcome-italic {
-          font-family: 'Cormorant Garamond', Georgia, serif;
-        }
-        @media (max-width: 520px) {
-          section { top: 8% !important; }
-          .welcome-arabic { margin-bottom: 1.2vh; }
-        }
-        @media (max-height: 620px) {
-          section { top: 2.5% !important; }
-          .welcome-arabic { font-size: clamp(34px, 6.5vw, 68px); margin-bottom: 4px; }
-          .welcome-italic { line-height: 1.1; }
-        }
-      `}</style>
-    </motion.main>
+            🎵
+          </button>
+        )}
+      </motion.div>
+    </motion.div>
   )
 }
