@@ -1,3 +1,4 @@
+
 'use client'
 
 import { motion } from 'framer-motion'
@@ -7,134 +8,141 @@ interface Props {
   config: WeddingConfig
 }
 
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 40 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.8, delay, ease: 'easeOut' },
-  }
-}
-
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.75, delay, ease: 'easeOut' as const },
+})
 
 export default function WeddingInvitation({ config }: Props) {
   return (
-    <div
-      className="min-h-screen flex items-center justify-center px-4 py-16 islamic-pattern-bg"
-    >
-      <div className="w-full max-w-3xl mx-auto">
-        {/* Main Card */}
-        <motion.div
-          className="invitation-card rounded-3xl overflow-hidden relative"
-          initial={{ opacity: 0, scale: 0.92, y: 60 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.34, 1.56, 0.64, 1] }}
-        >
-          {/* Top border ornament */}
-          <div className="h-1.5 w-full" style={{background: 'linear-gradient(90deg, transparent, #D4A017, #E8C96B, #D4A017, transparent)'}} />
-
-          <div className="px-5 sm:px-8 md:px-12 py-9 sm:py-12">
-            {/* Header */}
-            <motion.div className="text-center mb-8" {...fadeUp(0.1)}>
-              <p className="font-serif-display text-[#D7BC77] tracking-[0.22em] text-xs sm:text-sm uppercase mb-4">
-                بِسْمِ اللہِ الرَّحْمٰنِ الرَّحِيم
-              </p>
-              <div className="flex items-center justify-center gap-4">
-                <div className="h-px flex-1" style={{background: 'linear-gradient(90deg, transparent, #7A9C78)'}} />
-                <span className="text-[#7A9C78] text-xl">✦</span>
-                <div className="h-px flex-1" style={{background: 'linear-gradient(90deg, #7A9C78, transparent)'}} />
-              </div>
-            </motion.div>
-
-            {/* Couple names */}
-            <motion.div className="text-center mb-8 sm:mb-10" {...fadeUp(0.2)}>
-              <h1 className="font-script text-[#D7BC77] text-[2rem] leading-[1.35] sm:text-5xl md:text-6xl break-words [overflow-wrap:anywhere] mb-1 px-1">
-                {config.groom.name}
-              </h1>
-              <motion.div
-                className="flex items-center justify-center gap-4 my-4"
-                {...fadeUp(0.3)}
-              >
-                <div className="h-px w-12" style={{background:'linear-gradient(90deg,transparent,#7A9C78)'}} />
-                <span className="font-script text-[#C6A75A] text-3xl sm:text-4xl">&amp;</span>
-                <div className="h-px w-12" style={{background:'linear-gradient(90deg,#7A9C78,transparent)'}} />
-              </motion.div>
-              <h1 className="font-script text-[#D7BC77] text-[2rem] leading-[1.35] sm:text-5xl md:text-6xl break-words [overflow-wrap:anywhere] px-1">
-                {config.bride.name}
-              </h1>
-            </motion.div>
-
-            {/* Family details - no personal photos */}
-            <motion.div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8 text-center" {...fadeUp(0.4)}>
-              <div className="rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}}>
-                <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Groom's Family</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Son of {config.groom.father}</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">&amp; {config.groom.mother}</p>
-              </div>
-              <div className="rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}}>
-                <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Bride's Family</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Daughter of {config.bride.father}</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">&amp; {config.bride.mother}</p>
-              </div>
-            </motion.div>
-
-            {/* Divider */}
-            <motion.div className="gold-divider" {...fadeUp(0.7)}>
-              <span className="text-[#C6A75A] text-sm tracking-widest font-body uppercase">
-                ✦ آپ کو دعوت ہے ✦
-              </span>
-            </motion.div>
-
-            {/* Invitation text */}
-            <motion.p
-              className="text-center font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed mb-8"
-              {...fadeUp(0.6)}
-            >
-              {config.message}
-            </motion.p>
-
-            <motion.div className="rounded-2xl p-5 sm:p-7 mb-6 text-center shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}} {...fadeUp(0.65)}>
-              <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Wedding Ceremony</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">{config.weddingDate} · {config.weddingTime}</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Telinagar, Brahmanbaria Sadar, Brahmanbaria</p>
-              <div className="my-4 h-px" style={{background:'linear-gradient(90deg,transparent,#C6A75A,transparent)'}} />
-              <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Wedding Reception</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">{config.receptionDate} · {config.receptionTime}</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Mohonpur, Brahmanbaria Sadar, Brahmanbaria</p>
-            </motion.div>
-
-            {/* Wedding message */}
-            <motion.div className="text-center" {...fadeUp(0.75)}>
-              <div className="gold-divider mb-6">
-                <span className="text-[#7A9C78] text-sm">✦</span>
-              </div>
-              <p className="font-body italic text-[#F5EEDC] text-lg sm:text-xl leading-relaxed px-2">
-                &ldquo;{config.message}&rdquo;
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Bottom border ornament */}
-          <div className="h-1.5 w-full" style={{background: 'linear-gradient(90deg, transparent, #D4A017, #E8C96B, #D4A017, transparent)'}} />
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="flex flex-col items-center mt-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-        >
-          <p className="font-body text-[#D5C69F] text-sm tracking-widest uppercase mb-2">Scroll to explore</p>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="text-[#D4A017] text-lg"
-          >
-            ↓
-          </motion.div>
-        </motion.div>
+    <section className="invitation-paper relative overflow-hidden px-4 py-16 md:py-24">
+      <div className="invitation-flower invitation-flower-left" aria-hidden="true">
+        ❀
       </div>
-    </div>
+      <div className="invitation-flower invitation-flower-right" aria-hidden="true">
+        ❀
+      </div>
+
+      <motion.div
+        className="relative mx-auto w-full max-w-3xl text-center"
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: 'easeOut' }}
+      >
+        <motion.p
+          {...reveal(0.1)}
+          className="font-arabic text-4xl leading-relaxed text-[#294b3c] md:text-5xl"
+        >
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </motion.p>
+
+        <motion.p
+          {...reveal(0.2)}
+          className="mt-1 font-body text-sm italic leading-relaxed text-[#8b8170] md:text-base"
+        >
+          In the name of Allah,
+          <br />
+          the Most Gracious, the Most Merciful
+        </motion.p>
+
+        <div className="ornamental-divider mx-auto my-8">
+          <span>❧</span>
+        </div>
+
+        <motion.p
+          {...reveal(0.25)}
+          className="mx-auto max-w-xl font-body text-xl leading-relaxed text-[#4d5145] md:text-2xl"
+        >
+          With the blessings of Almighty Allah,
+          <br className="hidden sm:block" />
+          we warmly invite you and your family to celebrate the wedding of
+        </motion.p>
+
+        <motion.div {...reveal(0.35)} className="mt-12">
+          <p className="section-eyebrow">The Groom</p>
+
+          <h1 className="couple-name mt-2">
+            {config.groom.name}
+          </h1>
+
+          <p className="mt-3 font-body text-base leading-relaxed text-[#827968] md:text-lg">
+            Son of {config.groom.father}
+            <br />
+            &amp; {config.groom.mother}
+          </p>
+        </motion.div>
+
+        <motion.div
+          {...reveal(0.45)}
+          className="my-7 flex items-center justify-center gap-4 font-body text-xl italic text-[#a18b62]"
+        >
+          <span className="h-px w-12 bg-[#b69d6a]" />
+          with
+          <span className="h-px w-12 bg-[#b69d6a]" />
+        </motion.div>
+
+        <motion.div {...reveal(0.55)}>
+          <p className="section-eyebrow">The Bride</p>
+
+          <h2 className="couple-name mt-2">
+            {config.bride.name}
+          </h2>
+
+          <p className="mt-3 font-body text-base leading-relaxed text-[#827968] md:text-lg">
+            Daughter of {config.bride.father}
+            <br />
+            &amp; {config.bride.mother}
+          </p>
+        </motion.div>
+
+        <motion.div
+          {...reveal(0.65)}
+          className="mt-12 border-y border-[#c9b98f]/70 py-6"
+        >
+          <p className="section-eyebrow mb-3">
+            Together with their families
+          </p>
+
+          <p className="font-body text-lg leading-relaxed text-[#5c604f] md:text-xl">
+            Request the pleasure of your company
+            <br />
+            and your heartfelt duas on their special occasions.
+          </p>
+        </motion.div>
+
+        <div className="mosque-illustration mx-auto mt-12" aria-hidden="true">
+          <svg
+            viewBox="0 0 520 150"
+            role="img"
+            className="w-full"
+            fill="none"
+          >
+            <path
+              d="M30 139H490M75 139V80H445V139M115 80V56H405V80M195 56C195 26 226 8 260 2C294 8 325 26 325 56V80H195V56Z"
+              stroke="#a88f60"
+              strokeWidth="2"
+            />
+            <path
+              d="M222 139V105C222 80 239 66 260 66C281 66 298 80 298 105V139M130 139V106C130 88 142 78 155 78C168 78 180 88 180 106V139M340 139V106C340 88 352 78 365 78C378 78 390 88 390 106V139"
+              fill="#dce1d2"
+              stroke="#78917a"
+              strokeWidth="2"
+            />
+            <path
+              d="M260 2V-5M254 -1H266"
+              stroke="#a88f60"
+              strokeWidth="2"
+            />
+            <path
+              d="M10 139L25 80L40 139M480 139L495 80L510 139"
+              stroke="#78917a"
+              strokeWidth="3"
+            />
+          </svg>
+        </div>
+      </motion.div>
+    </section>
   )
 }
