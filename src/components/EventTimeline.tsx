@@ -1,109 +1,174 @@
+
 'use client'
 
 import { motion } from 'framer-motion'
 import type { WeddingConfig } from '@/config/wedding'
 
-type Event = WeddingConfig['events'][0]
+type Event = WeddingConfig['events'][number]
 
 interface Props {
   events: Event[]
 }
 
+function calendarUrl(event: Event) {
+  const dateMatch = event.date.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/)
+
+  if (!dateMatch) return '#'
+
+  const [, day, monthName, year] = dateMatch
+  const month = new Date(`${monthName} 1, ${year}`).getMonth()
+
+  const [hourText, minuteText] = event.time
+    .replace(/\s?(AM|PM)/i, '')
+    .split(':')
+
+  let hour = Number(hourText)
+  const isPm = /PM/i.test(event.time)
+
+  if (isPm && hour < 12) hour += 12
+  if (!isPm && hour === 12) hour = 0
+
+  // Bangladesh time: UTC+6
+  const start = new Date(
+    Date.UTC(
+      Number(year),
+      month,
+      Number(day),
+      hour - 6,
+      Number(minuteText || 0)
+    )
+  )
+
+  const end = new Date(start.getTime() + 2 * 60 * 60 * 1000)
+
+  const format = (date: Date) =>
+    date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+
+  const details = encodeURIComponent(
+    event.description || 'Join us and bless the couple with your duas.'
+  )
+
+  const location = encodeURIComponent(
+    `${event.location}, ${event.address}`
+  )
+
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.name)}&dates=${format(start)}/${format(end)}&details=${details}&location=${location}`
+}
+
 export default function EventTimeline({ events }: Props) {
   return (
-    <div className="max-w-2xl mx-auto px-4">
-      {/* Heading */}
-      <motion.div
-        className="text-center mb-12"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-      >
-        <p className="font-body text-[#D5C69F] tracking-[0.4em] text-xs uppercase mb-3">
-          Join Us For
-        </p>
-        <h2 className="font-serif-display text-3xl md:text-4xl text-[#F3EBD7] mb-2">
-          Event Details
-        </h2>
-        <div className="flex items-center justify-center gap-4">
-          <div className="h-px w-20" style={{ background: 'linear-gradient(90deg, transparent, #D4A017)' }} />
-          <span className="text-[#D4A017] text-lg">✦</span>
-          <div className="h-px w-20" style={{ background: 'linear-gradient(90deg, #D4A017, transparent)' }} />
+    <section className="event-panel relative mx-auto max-w-5xl p-6 md:p-10">
+      <div className="event-panel-inner">
+
+        <div className="mb-9 text-center">
+          <p className="section-eyebrow text-[#d8c89d]">
+            An afternoon of celebration
+          </p>
+
+          <h2 className="mt-3 font-serif-display text-4xl text-[#fbf4e4] md:text-5xl">
+            Wedding Celebrations
+          </h2>
+
+          <div className="ornamental-divider ornamental-divider-dark mx-auto mt-6">
+            <span>❧</span>
+          </div>
         </div>
-      </motion.div>
 
-      {/* Timeline */}
-      <div className="relative pl-8">
-        {/* Vertical line */}
-        <div
-          className="absolute left-4 top-0 bottom-0 w-px"
-          style={{ background: 'linear-gradient(to bottom, #D4A017, rgba(212,160,23,0.1))' }}
-        />
+        <div className="grid gap-6 md:grid-cols-2">
 
-        {events.map((event, index) => (
-          <motion.div
-            key={event.id}
-            className="relative pb-10 last:pb-0"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: index * 0.15 }}
-          >
-            {/* Timeline dot */}
-            <div
-              className="absolute -left-[18px] top-2 w-4 h-4 rounded-full flex items-center justify-center"
-              style={{
-                background: 'linear-gradient(135deg, #D4A017, #B8860B)',
-                boxShadow: '0 0 0 3px rgba(212,160,23,0.2), 0 0 0 6px rgba(212,160,23,0.08)',
-              }}
-            />
+          {events.map((event, index) => {
+            const mapsUrl =
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                `${event.location}, ${event.address}`
+              )}`
 
-            {/* Event card */}
-            <motion.div
-              className="ml-4 rounded-2xl p-5"
-              style={{
-                background: 'linear-gradient(145deg, rgba(255,255,255,0.9), rgba(253,248,240,0.8))',
-                border: '1px solid rgba(212,160,23,0.2)',
-                boxShadow: '0 8px 25px rgba(212,160,23,0.08)',
-              }}
-              whileHover={{ translateY: -2, boxShadow: '0 12px 35px rgba(212,160,23,0.15)' }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="flex items-start gap-3">
-                <span className="text-3xl flex-shrink-0 mt-0.5">{event.icon}</span>
-                <div className="flex-1">
-                  <h3 className="font-serif-display text-xl text-[#F3EBD7] font-semibold mb-2">
-                    {event.name}
-                  </h3>
-                  <div className="space-y-1 mb-3">
-                    <div className="flex items-center gap-2 text-sm">
-                      <span className="text-[#D4A017]">📅</span>
-                      <span className="font-body text-[#5C3D2E]">{event.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm">
-                      <span className="text-[#D4A017]">🕐</span>
-                      <span className="font-body text-[#5C3D2E]">{event.time}</span>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm">
-                      <span className="text-[#D4A017] mt-0.5">📍</span>
-                      <div>
-                        <span className="font-body text-[#5C3D2E] font-medium">{event.location}</span>
-                        <p className="font-body text-[#D5C69F] text-xs mt-0.5">{event.address}</p>
-                      </div>
-                    </div>
-                  </div>
-                  {event.description && (
-                    <p className="font-body italic text-[#D5C69F] text-sm border-t border-[rgba(212,160,23,0.2)] pt-2">
-                      {event.description}
-                    </p>
-                  )}
+            return (
+              <motion.article
+                key={event.id}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.65,
+                  delay: index * 0.12
+                }}
+                className="event-detail-card text-center"
+              >
+
+                <p className="section-eyebrow text-[#cbb98c]">
+                  {index === 0
+                    ? 'First celebration'
+                    : 'The celebration continues'}
+                </p>
+
+                <h3 className="mt-3 font-serif-display text-2xl text-[#fff8e9] md:text-3xl">
+                  {event.name}
+                </h3>
+
+                <p className="mt-5 text-xs uppercase tracking-[0.28em] text-[#cbb98c]">
+                  {event.date.split(' ').slice(-2).join(' ')}
+                </p>
+
+                <div className="my-2 flex items-center justify-center gap-3">
+                  <span className="h-px w-12 bg-[#9e936c]" />
+
+                  <span className="font-serif-display text-5xl text-[#e8d8ad]">
+                    {event.date.match(/\b\d{1,2}\b/)?.[0] || ''}
+                  </span>
+
+                  <span className="h-px w-12 bg-[#9e936c]" />
                 </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        ))}
+
+                <p className="text-xs uppercase tracking-[0.2em] text-[#cbb98c]">
+                  {event.time}
+                </p>
+
+                <div className="mx-auto my-6 h-px max-w-[180px] bg-[#8d886b]/70" />
+
+                <p className="section-eyebrow text-[#cbb98c]">
+                  The venue
+                </p>
+
+                <p className="mt-3 font-serif-display text-xl text-[#fff8e9]">
+                  {event.location}
+                </p>
+
+                <p className="mt-1 font-body text-base text-[#e5dcc6]">
+                  {event.address}
+                </p>
+
+                <p className="mt-3 font-body text-sm italic text-[#cfc5ad]">
+                  {event.description}
+                </p>
+
+                <div className="mt-6 flex flex-wrap justify-center gap-2">
+
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="event-outline-button"
+                  >
+                    View location ↗
+                  </a>
+
+                  <a
+                    href={calendarUrl(event)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="event-outline-button"
+                  >
+                    Add to calendar +
+                  </a>
+
+                </div>
+
+              </motion.article>
+            )
+          })}
+
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
