@@ -6,7 +6,6 @@ import { motion } from 'framer-motion'
 
 export default function RSVPForm() {
   const [name, setName] = useState('')
-  const [guests, setGuests] = useState('1')
   const [attending, setAttending] = useState('yes')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
@@ -23,7 +22,6 @@ export default function RSVPForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name,
-          guests: Number(guests),
           attending: attending === 'yes',
           message,
         }),
@@ -37,7 +35,6 @@ export default function RSVPForm() {
 
       setStatus('Thank you! Your reply has been received. ❤️')
       setName('')
-      setGuests('1')
       setAttending('yes')
       setMessage('')
     } catch (error) {
@@ -61,7 +58,9 @@ export default function RSVPForm() {
         transition={{ duration: 0.7 }}
       >
         <div className="text-center">
-          <p className="section-eyebrow">We would love to hear from you</p>
+          <p className="section-eyebrow">
+            We would love to hear from you
+          </p>
 
           <h2 className="mt-3 font-serif-display text-4xl text-[#294b3c] md:text-5xl">
             Kindly Reply
@@ -99,28 +98,6 @@ export default function RSVPForm() {
               placeholder="Enter your full name"
               className="w-full rounded-lg border border-[#d8cfbb] bg-white px-4 py-3 text-[#294b3c] outline-none focus:border-[#78917a]"
             />
-          </div>
-
-          <div>
-            <label
-              htmlFor="rsvp-guests"
-              className="mb-2 block font-body text-sm text-[#294b3c]"
-            >
-              Number of Guests
-            </label>
-
-            <select
-              id="rsvp-guests"
-              value={guests}
-              onChange={(e) => setGuests(e.target.value)}
-              className="w-full rounded-lg border border-[#d8cfbb] bg-white px-4 py-3 text-[#294b3c] outline-none focus:border-[#78917a]"
-            >
-              {[1, 2, 3, 4, 5, 6].map((number) => (
-                <option key={number} value={number}>
-                  {number} {number === 1 ? 'Guest' : 'Guests'}
-                </option>
-              ))}
-            </select>
           </div>
 
           <fieldset>
