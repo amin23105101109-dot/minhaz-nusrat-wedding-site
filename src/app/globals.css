@@ -135,6 +135,172 @@ export default function WeddingInvitation({ config }: Props) {
           </motion.div>
         </motion.div>
       </div>
+
+/* ===== Wedding Invitation Redesign ===== */
+
+.invitation-paper,
+.countdown-paper {
+  background: #f7f4eb;
+  color: #294b3c;
+  position: relative;
+}
+
+.invitation-paper {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(182,157,106,.10), transparent 25%),
+    radial-gradient(circle at 90% 90%, rgba(120,145,122,.10), transparent 25%);
+}
+
+.invitation-flower {
+  position: absolute;
+  color: #b69d6a;
+  opacity: .16;
+  font-size: clamp(100px, 20vw, 230px);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.invitation-flower-left {
+  top: 10px;
+  left: -35px;
+}
+
+.invitation-flower-right {
+  bottom: 10px;
+  right: -35px;
+}
+
+.section-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #927b55;
+}
+
+.couple-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 4.8rem);
+  line-height: 1.15;
+  font-weight: 500;
+  color: #294b3c;
+}
+
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #a18b62;
+}
+
+.ornamental-divider::before,
+.ornamental-divider::after {
+  content: '';
+  height: 1px;
+  width: 65px;
+  background: linear-gradient(90deg, transparent, #b69d6a);
+}
+
+.ornamental-divider::after {
+  transform: rotate(180deg);
+}
+
+.ornamental-divider-dark {
+  color: #e5d3a7;
+}
+
+.ornamental-divider-dark::before,
+.ornamental-divider-dark::after {
+  background: linear-gradient(90deg, transparent, #cbb98c);
+}
+
+.mosque-illustration {
+  max-width: 420px;
+  opacity: .8;
+}
+
+.countdown-paper {
+  border-top: 1px solid rgba(182,157,106,.25);
+  border-bottom: 1px solid rgba(182,157,106,.25);
+}
+
+.countdown-unit {
+  padding: 18px 6px;
+  border: 1px solid rgba(182,157,106,.5);
+  border-radius: 12px;
+  background: rgba(255,255,255,.55);
+  box-shadow: 0 5px 18px rgba(41,75,60,.06);
+}
+
+/* ===== Event Design ===== */
+
+.event-panel {
+  background: linear-gradient(145deg, #173e31, #102e25);
+  border: 1px solid #a18b62;
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+
+.event-panel-inner {
+  border: 1px solid rgba(203,185,140,.4);
+  border-radius: 15px;
+  padding: 24px 12px;
+}
+
+.event-detail-card {
+  border: 1px solid rgba(203,185,140,.55);
+  border-radius: 15px;
+  padding: 28px 16px;
+  background: rgba(255,255,255,.045);
+  transition: background .3s ease, transform .3s ease;
+}
+
+.event-detail-card:hover {
+  background: rgba(255,255,255,.09);
+  transform: translateY(-3px);
+}
+
+.event-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbb98c;
+  border-radius: 30px;
+  padding: 10px 15px;
+  color: #f5edda;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  transition: all .25s ease;
+}
+
+.event-outline-button:hover {
+  background: #cbb98c;
+  color: #173e31;
+}
+
+/* ===== Mobile Adjustments ===== */
+
+@media (max-width: 480px) {
+  .event-panel-inner {
+    padding: 20px 8px;
+  }
+
+  .event-detail-card {
+    padding: 24px 12px;
+  }
+
+  .countdown-unit {
+    padding: 14px 3px;
+  }
+
+  .invitation-paper {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
     </div>
   )
 }
