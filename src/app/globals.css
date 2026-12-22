@@ -1,256 +1,140 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Marhey:wght@400;600;700&family=Scheherazade+New:wght@400;600;700&display=swap');
+'use client'
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+import { motion } from 'framer-motion'
+import type { WeddingConfig } from '@/config/wedding'
 
-@layer base {
-  * {
-    box-sizing: border-box;
-  }
+interface Props {
+  config: WeddingConfig
+}
 
-  html {
-    scroll-behavior: smooth;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  body {
-    @apply bg-[#062F26] text-[#F3EBD7] overflow-x-hidden;
-    font-family: 'Cormorant Garamond', serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', Georgia, serif;
+function fadeUp(delay = 0) {
+  return {
+    initial: { opacity: 0, y: 40 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.8, delay, ease: 'easeOut' },
   }
 }
 
-@layer components {
-  .font-script {
-    font-family: 'Marhey', 'Georgia', serif;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
 
-  .font-arabic {
-    font-family: 'Scheherazade New', Georgia, serif;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
+export default function WeddingInvitation({ config }: Props) {
+  return (
+    <div
+      className="min-h-screen flex items-center justify-center px-4 py-16 islamic-pattern-bg"
+    >
+      <div className="w-full max-w-3xl mx-auto">
+        {/* Main Card */}
+        <motion.div
+          className="invitation-card rounded-3xl overflow-hidden relative"
+          initial={{ opacity: 0, scale: 0.92, y: 60 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.34, 1.56, 0.64, 1] }}
+        >
+          {/* Top border ornament */}
+          <div className="h-1.5 w-full" style={{background: 'linear-gradient(90deg, transparent, #D4A017, #E8C96B, #D4A017, transparent)'}} />
 
-  .font-serif-display {
-    font-family: 'Playfair Display', Georgia, serif;
-  }
+          <div className="px-5 sm:px-8 md:px-12 py-9 sm:py-12">
+            {/* Header */}
+            <motion.div className="text-center mb-8" {...fadeUp(0.1)}>
+              <p className="font-serif-display text-[#D7BC77] tracking-[0.22em] text-xs sm:text-sm uppercase mb-4">
+                بِسْمِ اللہِ الرَّحْمٰنِ الرَّحِيم
+              </p>
+              <div className="flex items-center justify-center gap-4">
+                <div className="h-px flex-1" style={{background: 'linear-gradient(90deg, transparent, #7A9C78)'}} />
+                <span className="text-[#7A9C78] text-xl">✦</span>
+                <div className="h-px flex-1" style={{background: 'linear-gradient(90deg, #7A9C78, transparent)'}} />
+              </div>
+            </motion.div>
 
-  .font-body {
-    font-family: 'Cormorant Garamond', serif;
-  }
+            {/* Couple names */}
+            <motion.div className="text-center mb-8 sm:mb-10" {...fadeUp(0.2)}>
+              <h1 className="font-script text-[#D7BC77] text-[2rem] leading-[1.35] sm:text-5xl md:text-6xl break-words [overflow-wrap:anywhere] mb-1 px-1">
+                {config.groom.name}
+              </h1>
+              <motion.div
+                className="flex items-center justify-center gap-4 my-4"
+                {...fadeUp(0.3)}
+              >
+                <div className="h-px w-12" style={{background:'linear-gradient(90deg,transparent,#7A9C78)'}} />
+                <span className="font-script text-[#C6A75A] text-3xl sm:text-4xl">&amp;</span>
+                <div className="h-px w-12" style={{background:'linear-gradient(90deg,#7A9C78,transparent)'}} />
+              </motion.div>
+              <h1 className="font-script text-[#D7BC77] text-[2rem] leading-[1.35] sm:text-5xl md:text-6xl break-words [overflow-wrap:anywhere] px-1">
+                {config.bride.name}
+              </h1>
+            </motion.div>
 
-  .gold-text {
-    @apply text-transparent bg-clip-text;
-    background-image: linear-gradient(135deg, #6C8F6D 0%, #9CB79F 30%, #7A9C78 60%, #496652 100%);
-  }
+            {/* Family details - no personal photos */}
+            <motion.div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8 text-center" {...fadeUp(0.4)}>
+              <div className="rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}}>
+                <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Groom's Family</p>
+                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Son of {config.groom.father}</p>
+                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">&amp; {config.groom.mother}</p>
+              </div>
+              <div className="rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}}>
+                <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Bride's Family</p>
+                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Daughter of {config.bride.father}</p>
+                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">&amp; {config.bride.mother}</p>
+              </div>
+            </motion.div>
 
-  .gold-border {
-    border-image: linear-gradient(135deg, #7A9C78, #B9D0B8, #496652) 1;
-  }
+            {/* Divider */}
+            <motion.div className="gold-divider" {...fadeUp(0.7)}>
+              <span className="text-[#C6A75A] text-sm tracking-widest font-body uppercase">
+                ✦ آپ کو دعوت ہے ✦
+              </span>
+            </motion.div>
 
-  .glass-card {
-    @apply bg-white/80 backdrop-blur-sm border border-white/50 shadow-xl;
-  }
+            {/* Invitation text */}
+            <motion.p
+              className="text-center font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed mb-8"
+              {...fadeUp(0.6)}
+            >
+              {config.message}
+            </motion.p>
 
-  .invitation-card {
-    background: linear-gradient(160deg, #0B3B30 0%, #082F27 48%, #06271F 100%);
-    @apply shadow-2xl;
-    box-shadow:
-      0 25px 50px rgba(0, 0, 0, 0.28),
-      0 10px 20px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  }
+            <motion.div className="rounded-2xl p-5 sm:p-7 mb-6 text-center shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}} {...fadeUp(0.65)}>
+              <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Wedding Ceremony</p>
+              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">{config.weddingDate} · {config.weddingTime}</p>
+              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Telinagar, Brahmanbaria Sadar, Brahmanbaria</p>
+              <div className="my-4 h-px" style={{background:'linear-gradient(90deg,transparent,#C6A75A,transparent)'}} />
+              <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Wedding Reception</p>
+              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">{config.receptionDate} · {config.receptionTime}</p>
+              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Mohonpur, Brahmanbaria Sadar, Brahmanbaria</p>
+            </motion.div>
 
-  .gold-divider {
-    @apply flex items-center gap-4 my-6;
-  }
+            {/* Wedding message */}
+            <motion.div className="text-center" {...fadeUp(0.75)}>
+              <div className="gold-divider mb-6">
+                <span className="text-[#7A9C78] text-sm">✦</span>
+              </div>
+              <p className="font-body italic text-[#F5EEDC] text-lg sm:text-xl leading-relaxed px-2">
+                &ldquo;{config.message}&rdquo;
+              </p>
+            </motion.div>
+          </div>
 
-  .gold-divider::before,
-  .gold-divider::after {
-    content: '';
-    @apply flex-1 h-px;
-    background: linear-gradient(90deg, transparent, #7A9C78, transparent);
-  }
+          {/* Bottom border ornament */}
+          <div className="h-1.5 w-full" style={{background: 'linear-gradient(90deg, transparent, #D4A017, #E8C96B, #D4A017, transparent)'}} />
+        </motion.div>
 
-  .section-padding {
-    @apply px-4 py-16 md:py-24;
-  }
-
-  .welcome-glow {
-    animation: welcomeGlow 2.5s ease-in-out infinite;
-  }
-
-  .petal {
-    position: absolute;
-    pointer-events: none;
-    animation: petalFall linear infinite;
-  }
-
-  .countdown-box {
-    @apply flex flex-col items-center justify-center rounded-2xl p-4;
-    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(253,248,240,0.8));
-    box-shadow:
-      0 8px 32px rgba(212, 160, 23, 0.15),
-      inset 0 1px 0 rgba(255,255,255,0.8);
-    border: 1px solid rgba(212, 160, 23, 0.2);
-  }
-
-  .event-card {
-    @apply relative pl-8 pb-12 last:pb-0;
-  }
-
-  .event-card::before {
-    content: '';
-    @apply absolute left-3 top-0 bottom-0 w-px;
-    background: linear-gradient(to bottom, #D4A017, rgba(212, 160, 23, 0.1));
-  }
-
-  .event-card::after {
-    content: '';
-    @apply absolute left-1.5 top-1.5 w-3 h-3 rounded-full;
-    background: linear-gradient(135deg, #D4A017, #B8860B);
-    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 4px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #FDF8F0;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(#D4A017, #B8860B);
-    border-radius: 2px;
-  }
-
-  /* Focus styles */
-  :focus-visible {
-    outline: 2px solid #D4A017;
-    outline-offset: 2px;
-  }
-
-  /* Input styles */
-  .wedding-input {
-    @apply w-full px-4 py-3 rounded-xl border text-[#3D2B1F] font-body text-base;
-    background: rgba(255, 255, 255, 0.8);
-    border-color: rgba(212, 160, 23, 0.3);
-    transition: all 0.2s ease;
-  }
-  .wedding-input:focus {
-    outline: none;
-    border-color: #D4A017;
-    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
-    background: rgba(255, 255, 255, 0.95);
-  }
-
-  .wedding-btn {
-    @apply px-6 py-3 rounded-full font-serif-display font-semibold tracking-widest text-sm uppercase;
-    background: linear-gradient(135deg, #C6973F, #D4A017, #B8860B);
-    color: white;
-    box-shadow: 0 4px 15px rgba(212, 160, 23, 0.4);
-    transition: all 0.3s ease;
-  }
-  .wedding-btn:hover {
-    box-shadow: 0 8px 25px rgba(212, 160, 23, 0.5);
-    transform: translateY(-1px);
-  }
-  .wedding-btn:active {
-    transform: translateY(0);
-  }
+        {/* Scroll indicator */}
+        <motion.div
+          className="flex flex-col items-center mt-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+        >
+          <p className="font-body text-[#D5C69F] text-sm tracking-widest uppercase mb-2">Scroll to explore</p>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="text-[#D4A017] text-lg"
+          >
+            ↓
+          </motion.div>
+        </motion.div>
+      </div>
+    </div>
+  )
 }
-
-@keyframes welcomeGlow {
-  0%, 100% {
-    box-shadow:
-      0 0 30px rgba(212, 160, 23, 0.5),
-      0 0 60px rgba(212, 160, 23, 0.2),
-      inset 0 0 30px rgba(212, 160, 23, 0.05);
-  }
-  50% {
-    box-shadow:
-      0 0 50px rgba(212, 160, 23, 0.8),
-      0 0 100px rgba(212, 160, 23, 0.4),
-      inset 0 0 40px rgba(212, 160, 23, 0.1);
-  }
-}
-
-@keyframes petalFall {
-  0% {
-    transform: translateY(-10px) rotate(0deg) translateX(0px);
-    opacity: 0;
-  }
-  5% { opacity: 0.8; }
-  95% { opacity: 0.6; }
-  100% {
-    transform: translateY(110vh) rotate(720deg) translateX(60px);
-    opacity: 0;
-  }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes ripple {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(2.5); opacity: 0; }
-}
-
-
-/* Islamic-inspired geometric background: subtle eight-point lattice in warm ivory and emerald. */
-.islamic-pattern-bg {
-  position: relative;
-  isolation: isolate;
-  background-color: var(--wedding-background, #062F26);
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(191, 157, 78, 0.13), transparent 38%),
-    repeating-linear-gradient(45deg, transparent 0 27px, rgba(212, 175, 55, 0.07) 27px 28px, transparent 28px 56px),
-    repeating-linear-gradient(-45deg, transparent 0 27px, rgba(212, 175, 55, 0.08) 27px 28px, transparent 28px 56px);
-}
-
-.islamic-pattern-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.45;
-  background-image: radial-gradient(circle, rgba(212, 175, 55, 0.10) 1px, transparent 1.5px);
-  background-size: 34px 34px;
-}
-
-.islamic-section-bg {
-  background-color: var(--wedding-background, #062F26);
-  background-image: radial-gradient(ellipse at top, rgba(191,157,78,.12), transparent 65%),
-    repeating-linear-gradient(45deg, transparent 0 32px, rgba(212,175,55,.07) 32px 33px, transparent 33px 66px);
-}
-
-/* No-code wedding admin panel */
-.admin-card {
-  @apply rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm md:p-6;
-}
-.admin-heading {
-  @apply mb-5 border-b border-amber-200 pb-3 font-serif-display text-xl font-semibold text-emerald-950;
-}
-.admin-field {
-  @apply w-full rounded-xl border border-emerald-200 bg-[#fbfcf8] px-4 py-3 text-sm text-slate-800 outline-none transition;
-}
-.admin-field:focus {
-  @apply border-emerald-700 ring-2 ring-emerald-100;
-}
-
-/* No-code wedding admin panel */
-.admin-card { @apply rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm md:p-6; }
-.admin-heading { @apply mb-5 border-b border-amber-200 pb-3 font-serif-display text-xl font-semibold text-emerald-950; }
-.admin-field { @apply w-full rounded-xl border border-emerald-200 bg-[#fbfcf8] px-4 py-3 text-sm text-slate-800 outline-none transition; }
-.admin-field:focus { @apply border-emerald-700 ring-2 ring-emerald-100; }
