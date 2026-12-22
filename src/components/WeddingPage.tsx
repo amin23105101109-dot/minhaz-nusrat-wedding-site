@@ -8,9 +8,7 @@ import type { WeddingConfig } from '@/config/wedding'
 import WelcomeScreen from './WelcomeScreen'
 import OpeningAnimation from './OpeningAnimation'
 import WeddingInvitation from './WeddingInvitation'
-import Countdown from './Countdown'
 import EventTimeline from './EventTimeline'
-import VenueSection from './VenueSection'
 import ShareButton from './ShareButton'
 import MusicPlayer from './MusicPlayer'
 import FloralDivider from './FloralDivider'
@@ -101,35 +99,19 @@ export default function WeddingPage({ config }: Props) {
             <WeddingInvitation config={activeConfig} />
           </section>
 
-          {/* Wedding Ceremony Countdown */}
-          <section id="countdown" className="section-padding">
-            <Countdown
-              weddingDateTime={activeConfig.weddingDateTime}
-              title="Wedding Ceremony"
-            />
-          </section>
-
-          {/* Wedding Reception Countdown */}
-          <section className="section-padding">
-            <Countdown
-              weddingDateTime={activeConfig.receptionDateTime}
-              title="Wedding Reception"
-            />
-          </section>
-
           <FloralDivider />
 
           {/* Wedding Events */}
           <section id="events" className="section-padding">
-            <EventTimeline events={activeConfig.events} />
+            <EventTimeline
+            events={activeConfig.events}
+            weddingDateTime={activeConfig.weddingDateTime}
+            receptionDateTime={activeConfig.receptionDateTime}
+            />
           </section>
 
           <FloralDivider />
 
-          {/* Venue Information */}
-          <section id="venue" className="section-padding">
-            <VenueSection venue={activeConfig.venue} />
-          </section>
 
           <FloralDivider />
 
