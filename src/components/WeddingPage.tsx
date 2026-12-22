@@ -145,6 +145,18 @@ export default function WeddingPage({ config }: Props) {
                 and unite you in goodness.
               </p>
 
+              
+              <p className="mx-auto mt-7 max-w-3xl px-4 font-body text-base leading-8 text-[#77705f] md:text-lg">
+                As we begin this beautiful journey of love and togetherness,
+                we would be truly honored to have you join us in celebrating
+                our special day. Your presence would make our happiness even
+                more meaningful, and your heartfelt prayers and blessings
+                would be a cherished part of our new beginning. We warmly
+                invite you and your family to share this joyous occasion
+                with us as we begin a lifetime together, InshaAllah.
+              </p>
+
+
               <p className="mt-7 font-serif-display text-2xl text-[#78917a]">
                 Ameen.
               </p>
