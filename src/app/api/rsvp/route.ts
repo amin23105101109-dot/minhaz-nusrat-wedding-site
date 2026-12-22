@@ -62,7 +62,6 @@ export async function POST(request: Request) {
         method: 'POST',
         headers: {
           apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
           'Content-Type': 'application/json',
           Prefer: 'return=minimal',
         },
