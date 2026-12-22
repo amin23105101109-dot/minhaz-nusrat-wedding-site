@@ -1,163 +1,143 @@
-'use client'
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-import { motion } from 'framer-motion'
-import type { WeddingConfig } from '@/config/wedding'
-
-interface Props {
-  config: WeddingConfig
+:root {
+  color-scheme: light;
+  --wedding-green: #294b3c;
+  --wedding-ivory: #f7f4eb;
+  --wedding-gold: #b69d6a;
 }
 
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 40 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.8, delay, ease: 'easeOut' },
-  }
+* {
+  box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
-export default function WeddingInvitation({ config }: Props) {
-  return (
-    <div
-      className="min-h-screen flex items-center justify-center px-4 py-16 islamic-pattern-bg"
-    >
-      <div className="w-full max-w-3xl mx-auto">
-        {/* Main Card */}
-        <motion.div
-          className="invitation-card rounded-3xl overflow-hidden relative"
-          initial={{ opacity: 0, scale: 0.92, y: 60 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.34, 1.56, 0.64, 1] }}
-        >
-          {/* Top border ornament */}
-          <div className="h-1.5 w-full" style={{background: 'linear-gradient(90deg, transparent, #D4A017, #E8C96B, #D4A017, transparent)'}} />
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
 
-          <div className="px-5 sm:px-8 md:px-12 py-9 sm:py-12">
-            {/* Header */}
-            <motion.div className="text-center mb-8" {...fadeUp(0.1)}>
-              <p className="font-serif-display text-[#D7BC77] tracking-[0.22em] text-xs sm:text-sm uppercase mb-4">
-                بِسْمِ اللہِ الرَّحْمٰنِ الرَّحِيم
-              </p>
-              <div className="flex items-center justify-center gap-4">
-                <div className="h-px flex-1" style={{background: 'linear-gradient(90deg, transparent, #7A9C78)'}} />
-                <span className="text-[#7A9C78] text-xl">✦</span>
-                <div className="h-px flex-1" style={{background: 'linear-gradient(90deg, #7A9C78, transparent)'}} />
-              </div>
-            </motion.div>
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
 
-            {/* Couple names */}
-            <motion.div className="text-center mb-8 sm:mb-10" {...fadeUp(0.2)}>
-              <h1 className="font-script text-[#D7BC77] text-[2rem] leading-[1.35] sm:text-5xl md:text-6xl break-words [overflow-wrap:anywhere] mb-1 px-1">
-                {config.groom.name}
-              </h1>
-              <motion.div
-                className="flex items-center justify-center gap-4 my-4"
-                {...fadeUp(0.3)}
-              >
-                <div className="h-px w-12" style={{background:'linear-gradient(90deg,transparent,#7A9C78)'}} />
-                <span className="font-script text-[#C6A75A] text-3xl sm:text-4xl">&amp;</span>
-                <div className="h-px w-12" style={{background:'linear-gradient(90deg,#7A9C78,transparent)'}} />
-              </motion.div>
-              <h1 className="font-script text-[#D7BC77] text-[2rem] leading-[1.35] sm:text-5xl md:text-6xl break-words [overflow-wrap:anywhere] px-1">
-                {config.bride.name}
-              </h1>
-            </motion.div>
+.font-body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
 
-            {/* Family details - no personal photos */}
-            <motion.div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8 text-center" {...fadeUp(0.4)}>
-              <div className="rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}}>
-                <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Groom's Family</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Son of {config.groom.father}</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">&amp; {config.groom.mother}</p>
-              </div>
-              <div className="rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}}>
-                <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Bride's Family</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Daughter of {config.bride.father}</p>
-                <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">&amp; {config.bride.mother}</p>
-              </div>
-            </motion.div>
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
 
-            {/* Divider */}
-            <motion.div className="gold-divider" {...fadeUp(0.7)}>
-              <span className="text-[#C6A75A] text-sm tracking-widest font-body uppercase">
-                ✦ آپ کو دعوت ہے ✦
-              </span>
-            </motion.div>
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
 
-            {/* Invitation text */}
-            <motion.p
-              className="text-center font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed mb-8"
-              {...fadeUp(0.6)}
-            >
-              {config.message}
-            </motion.p>
+.font-arabic {
+  font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+}
 
-            <motion.div className="rounded-2xl p-5 sm:p-7 mb-6 text-center shadow-[0_8px_24px_rgba(0,0,0,0.12)]" style={{background:'linear-gradient(145deg, rgba(212,175,55,0.11), rgba(212,175,55,0.045))',border:'1px solid rgba(212,175,55,0.30)'}} {...fadeUp(0.65)}>
-              <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Wedding Ceremony</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">{config.weddingDate} · {config.weddingTime}</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Telinagar, Brahmanbaria Sadar, Brahmanbaria</p>
-              <div className="my-4 h-px" style={{background:'linear-gradient(90deg,transparent,#C6A75A,transparent)'}} />
-              <p className="font-serif-display text-[#D7BC77] text-xl sm:text-2xl tracking-wide mb-3">Wedding Reception</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">{config.receptionDate} · {config.receptionTime}</p>
-              <p className="font-body text-[#F5EEDC] text-lg sm:text-xl leading-relaxed">Mohonpur, Brahmanbaria Sadar, Brahmanbaria</p>
-            </motion.div>
+/* Existing welcome and opening screens */
+.islamic-pattern-bg {
+  background-color: #062f26;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(212, 160, 23, 0.055) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 75%, rgba(212, 160, 23, 0.045) 0 2px, transparent 2.5px);
+  background-size: 34px 34px;
+}
 
-            {/* Wedding message */}
-            <motion.div className="text-center" {...fadeUp(0.75)}>
-              <div className="gold-divider mb-6">
-                <span className="text-[#7A9C78] text-sm">✦</span>
-              </div>
-              <p className="font-body italic text-[#F5EEDC] text-lg sm:text-xl leading-relaxed px-2">
-                &ldquo;{config.message}&rdquo;
-              </p>
-            </motion.div>
-          </div>
+.islamic-section-bg {
+  background-color: #f7f4eb;
+  background-image: radial-gradient(ellipse at center, rgba(182, 157, 106, 0.08), transparent 72%);
+}
 
-          {/* Bottom border ornament */}
-          <div className="h-1.5 w-full" style={{background: 'linear-gradient(90deg, transparent, #D4A017, #E8C96B, #D4A017, transparent)'}} />
-        </motion.div>
+.section-padding {
+  padding: 3.5rem 1rem;
+}
 
-        {/* Scroll indicator */}
-        <motion.div
-          className="flex flex-col items-center mt-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-        >
-          <p className="font-body text-[#D5C69F] text-sm tracking-widest uppercase mb-2">Scroll to explore</p>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="text-[#D4A017] text-lg"
-          >
-            ↓
-          </motion.div>
-        </motion.div>
-      </div>
+.invitation-card {
+  background: linear-gradient(145deg, #0b382f, #06271f 55%, #092f27);
+  border: 1px solid rgba(212, 160, 23, 0.5);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
 
-/* ===== Wedding Invitation Redesign ===== */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 1.25rem auto;
+  text-align: center;
+}
 
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  display: block;
+  flex: 1;
+  max-width: 130px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 167, 90, 0.8));
+}
+
+.gold-divider::after {
+  transform: rotate(180deg);
+}
+
+.gold-text {
+  color: #d7bc77;
+}
+
+.wedding-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(182, 157, 106, 0.75);
+  border-radius: 9999px;
+  padding: 0.7rem 1.25rem;
+  background: linear-gradient(135deg, #b69d6a, #d4bc83);
+  color: #173e31;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.wedding-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Ivory invitation design */
 .invitation-paper,
 .countdown-paper {
-  background: #f7f4eb;
-  color: #294b3c;
   position: relative;
+  color: var(--wedding-green);
+  background: var(--wedding-ivory);
 }
 
 .invitation-paper {
   background-image:
-    radial-gradient(circle at 10% 10%, rgba(182,157,106,.10), transparent 25%),
-    radial-gradient(circle at 90% 90%, rgba(120,145,122,.10), transparent 25%);
+    radial-gradient(circle at 10% 10%, rgba(182, 157, 106, 0.1), transparent 25%),
+    radial-gradient(circle at 90% 90%, rgba(120, 145, 122, 0.1), transparent 25%);
 }
 
 .invitation-flower {
   position: absolute;
-  color: #b69d6a;
-  opacity: .16;
+  z-index: 0;
+  color: var(--wedding-gold);
+  opacity: 0.16;
   font-size: clamp(100px, 20vw, 230px);
-  pointer-events: none;
   line-height: 1;
+  pointer-events: none;
 }
 
 .invitation-flower-left {
@@ -166,25 +146,26 @@ export default function WeddingInvitation({ config }: Props) {
 }
 
 .invitation-flower-right {
-  bottom: 10px;
   right: -35px;
+  bottom: 10px;
 }
 
 .section-eyebrow {
-  font-family: 'Cormorant Garamond', serif;
+  color: #927b55;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: .28em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #927b55;
 }
 
 .couple-name {
+  color: var(--wedding-green);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2.5rem, 7vw, 4.8rem);
-  line-height: 1.15;
   font-weight: 500;
-  color: #294b3c;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .ornamental-divider {
@@ -197,9 +178,9 @@ export default function WeddingInvitation({ config }: Props) {
 
 .ornamental-divider::before,
 .ornamental-divider::after {
-  content: '';
-  height: 1px;
   width: 65px;
+  height: 1px;
+  content: '';
   background: linear-gradient(90deg, transparent, #b69d6a);
 }
 
@@ -218,47 +199,47 @@ export default function WeddingInvitation({ config }: Props) {
 
 .mosque-illustration {
   max-width: 420px;
-  opacity: .8;
+  opacity: 0.8;
 }
 
 .countdown-paper {
-  border-top: 1px solid rgba(182,157,106,.25);
-  border-bottom: 1px solid rgba(182,157,106,.25);
+  border-top: 1px solid rgba(182, 157, 106, 0.25);
+  border-bottom: 1px solid rgba(182, 157, 106, 0.25);
 }
 
 .countdown-unit {
   padding: 18px 6px;
-  border: 1px solid rgba(182,157,106,.5);
+  border: 1px solid rgba(182, 157, 106, 0.5);
   border-radius: 12px;
-  background: rgba(255,255,255,.55);
-  box-shadow: 0 5px 18px rgba(41,75,60,.06);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 5px 18px rgba(41, 75, 60, 0.06);
 }
 
-/* ===== Event Design ===== */
-
+/* Forest-green event cards */
 .event-panel {
-  background: linear-gradient(145deg, #173e31, #102e25);
+  max-width: 64rem;
   border: 1px solid #a18b62;
   border-radius: 22px;
-  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+  background: linear-gradient(145deg, #173e31, #102e25);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
 }
 
 .event-panel-inner {
-  border: 1px solid rgba(203,185,140,.4);
-  border-radius: 15px;
   padding: 24px 12px;
+  border: 1px solid rgba(203, 185, 140, 0.4);
+  border-radius: 15px;
 }
 
 .event-detail-card {
-  border: 1px solid rgba(203,185,140,.55);
-  border-radius: 15px;
   padding: 28px 16px;
-  background: rgba(255,255,255,.045);
-  transition: background .3s ease, transform .3s ease;
+  border: 1px solid rgba(203, 185, 140, 0.55);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.045);
+  transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .event-detail-card:hover {
-  background: rgba(255,255,255,.09);
+  background: rgba(255, 255, 255, 0.09);
   transform: translateY(-3px);
 }
 
@@ -266,13 +247,13 @@ export default function WeddingInvitation({ config }: Props) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 10px 15px;
   border: 1px solid #cbb98c;
   border-radius: 30px;
-  padding: 10px 15px;
   color: #f5edda;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 14px;
-  transition: all .25s ease;
+  transition: all 0.25s ease;
 }
 
 .event-outline-button:hover {
@@ -280,7 +261,39 @@ export default function WeddingInvitation({ config }: Props) {
   color: #173e31;
 }
 
-/* ===== Mobile Adjustments ===== */
+/* Admin panel */
+.admin-card {
+  border: 1px solid rgba(182, 157, 106, 0.35);
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-heading {
+  color: #d7bc77;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.admin-field {
+  width: 100%;
+  border: 1px solid rgba(182, 157, 106, 0.45);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+
+.admin-field:focus {
+  outline: 2px solid rgba(182, 157, 106, 0.55);
+  outline-offset: 1px;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 5rem 2rem;
+  }
+}
 
 @media (max-width: 480px) {
   .event-panel-inner {
@@ -296,11 +309,21 @@ export default function WeddingInvitation({ config }: Props) {
   }
 
   .invitation-paper {
-    padding-left: 12px;
     padding-right: 12px;
+    padding-left: 12px;
   }
 }
 
-    </div>
-  )
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
