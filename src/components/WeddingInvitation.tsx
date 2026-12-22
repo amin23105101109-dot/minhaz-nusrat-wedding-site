@@ -57,7 +57,7 @@ export default function WeddingInvitation({ config }: Props) {
         >
           With the blessings of Almighty Allah,
           <br className="hidden sm:block" />
-          we warmly invite you and your family to celebrate the wedding of
+          we warmly invite you to celebrate the wedding of
         </motion.p>
 
         <motion.div {...reveal(0.35)} className="mt-12">
