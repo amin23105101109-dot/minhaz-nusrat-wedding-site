@@ -114,7 +114,7 @@ export default function EventTimeline({
                   {event.name}
                 </h3>
 
-                <p className="mt-5 text-sm text-[#cbb98c]">
+                <p className="mt-5 font-serif-display text-xl font-semibold tracking-wide text-[#e8d8ad] sm:text-2xl md:text-3xl">
                   {event.date}
                 </p>
 
