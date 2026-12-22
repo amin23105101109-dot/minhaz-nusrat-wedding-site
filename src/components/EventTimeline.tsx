@@ -3,39 +3,43 @@
 
 import { motion } from 'framer-motion'
 import type { WeddingConfig } from '@/config/wedding'
+import Countdown from './Countdown'
 
 type Event = WeddingConfig['events'][number]
 
 interface Props {
   events: Event[]
+  weddingDateTime: string
+  receptionDateTime: string
 }
 
 function calendarUrl(event: Event) {
-  const dateMatch = event.date.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/)
+  const match = event.date.match(
+    /(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/
+  )
 
-  if (!dateMatch) return '#'
+  if (!match) return '#'
 
-  const [, day, monthName, year] = dateMatch
+  const [, day, monthName, year] = match
   const month = new Date(`${monthName} 1, ${year}`).getMonth()
 
-  const [hourText, minuteText] = event.time
-    .replace(/\s?(AM|PM)/i, '')
-    .split(':')
+  const timeMatch = event.time.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i)
+  if (!timeMatch) return '#'
 
-  let hour = Number(hourText)
-  const isPm = /PM/i.test(event.time)
+  let hour = Number(timeMatch[1])
+  const minute = Number(timeMatch[2])
+  const isPm = timeMatch[3].toUpperCase() === 'PM'
 
   if (isPm && hour < 12) hour += 12
   if (!isPm && hour === 12) hour = 0
 
-  // Bangladesh time: UTC+6
   const start = new Date(
     Date.UTC(
       Number(year),
       month,
       Number(day),
       hour - 6,
-      Number(minuteText || 0)
+      minute
     )
   )
 
@@ -44,20 +48,22 @@ function calendarUrl(event: Event) {
   const format = (date: Date) =>
     date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
 
-  const details = encodeURIComponent(
-    event.description || 'Join us and bless the couple with your duas.'
+  return (
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    `&text=${encodeURIComponent(event.name)}` +
+    `&dates=${format(start)}/${format(end)}` +
+    `&details=${encodeURIComponent(event.description)}` +
+    `&location=${encodeURIComponent(`${event.location}, ${event.address}`)}`
   )
-
-  const location = encodeURIComponent(
-    `${event.location}, ${event.address}`
-  )
-
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.name)}&dates=${format(start)}/${format(end)}&details=${details}&location=${location}`
 }
 
-export default function EventTimeline({ events }: Props) {
+export default function EventTimeline({
+  events,
+  weddingDateTime,
+  receptionDateTime,
+}: Props) {
   return (
-    <section className="event-panel relative mx-auto max-w-5xl p-6 md:p-10">
+    <section className="event-panel relative mx-auto max-w-5xl p-5 md:p-10">
       <div className="event-panel-inner">
 
         <div className="mb-9 text-center">
@@ -75,12 +81,18 @@ export default function EventTimeline({ events }: Props) {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-
           {events.map((event, index) => {
+            const isReception = event.name
+              .toLowerCase()
+              .includes('reception')
+
+            const targetDate = isReception
+              ? receptionDateTime
+              : weddingDateTime
+
             const mapsUrl =
-              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                `${event.location}, ${event.address}`
-              )}`
+              `https://www.google.com/maps/search/?api=1&query=` +
+              encodeURIComponent(`${event.location}, ${event.address}`)
 
             return (
               <motion.article
@@ -90,43 +102,33 @@ export default function EventTimeline({ events }: Props) {
                 viewport={{ once: true }}
                 transition={{
                   duration: 0.65,
-                  delay: index * 0.12
+                  delay: index * 0.12,
                 }}
                 className="event-detail-card text-center"
               >
-
                 <p className="section-eyebrow text-[#cbb98c]">
-                  {index === 0
-                    ? 'First celebration'
-                    : 'The celebration continues'}
+                  {isReception ? 'The celebration continues' : 'First celebration'}
                 </p>
 
                 <h3 className="mt-3 font-serif-display text-2xl text-[#fff8e9] md:text-3xl">
                   {event.name}
                 </h3>
 
-                <p className="mt-5 text-xs uppercase tracking-[0.28em] text-[#cbb98c]">
-                  {event.date.split(' ').slice(-2).join(' ')}
+                <p className="mt-5 text-sm text-[#cbb98c]">
+                  {event.date}
                 </p>
 
-                <div className="my-2 flex items-center justify-center gap-3">
-                  <span className="h-px w-12 bg-[#9e936c]" />
-
-                  <span className="font-serif-display text-5xl text-[#e8d8ad]">
-                    {event.date.match(/\b\d{1,2}\b/)?.[0] || ''}
-                  </span>
-
-                  <span className="h-px w-12 bg-[#9e936c]" />
-                </div>
-
-                <p className="text-xs uppercase tracking-[0.2em] text-[#cbb98c]">
+                <p className="mt-2 font-serif-display text-2xl text-[#e8d8ad]">
                   {event.time}
                 </p>
+
+                {/* Countdown directly below the event date */}
+                <Countdown weddingDateTime={targetDate} />
 
                 <div className="mx-auto my-6 h-px max-w-[180px] bg-[#8d886b]/70" />
 
                 <p className="section-eyebrow text-[#cbb98c]">
-                  The venue
+                  The Venue
                 </p>
 
                 <p className="mt-3 font-serif-display text-xl text-[#fff8e9]">
@@ -142,7 +144,6 @@ export default function EventTimeline({ events }: Props) {
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
-
                   <a
                     href={mapsUrl}
                     target="_blank"
@@ -160,13 +161,10 @@ export default function EventTimeline({ events }: Props) {
                   >
                     Add to calendar +
                   </a>
-
                 </div>
-
               </motion.article>
             )
           })}
-
         </div>
       </div>
     </section>
