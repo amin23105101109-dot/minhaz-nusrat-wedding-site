@@ -1,18 +1,20 @@
+
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import type { WeddingConfig } from '@/config/wedding'
+
 import WelcomeScreen from './WelcomeScreen'
 import OpeningAnimation from './OpeningAnimation'
 import WeddingInvitation from './WeddingInvitation'
 import Countdown from './Countdown'
 import EventTimeline from './EventTimeline'
 import VenueSection from './VenueSection'
-import QRGenerator from './QRGenerator'
 import ShareButton from './ShareButton'
 import MusicPlayer from './MusicPlayer'
 import FloralDivider from './FloralDivider'
+import RSVPForm from './RSVPForm'
 
 type Stage = 'welcome' | 'opening' | 'invitation'
 
@@ -22,10 +24,19 @@ interface Props {
 
 export default function WeddingPage({ config }: Props) {
   const [activeConfig, setActiveConfig] = useState<WeddingConfig>(config)
+
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem('wedding-invitation-config-v1')
-      if (saved) setActiveConfig({ ...config, ...JSON.parse(saved) } as WeddingConfig)
+      const saved = window.localStorage.getItem(
+        'wedding-invitation-config-v1'
+      )
+
+      if (saved) {
+        setActiveConfig({
+          ...config,
+          ...JSON.parse(saved),
+        } as WeddingConfig)
+      }
     } catch (error) {
       console.error('Could not load saved wedding settings', error)
     }
@@ -37,7 +48,7 @@ export default function WeddingPage({ config }: Props) {
 
   const handleWelcomeClick = () => {
     setStage('opening')
-    // Start music on user interaction
+
     if (activeConfig.musicUrl && !musicStarted) {
       setMusicStarted(true)
     }
@@ -57,6 +68,7 @@ export default function WeddingPage({ config }: Props) {
             onEnter={handleWelcomeClick}
           />
         )}
+
         {stage === 'opening' && (
           <OpeningAnimation
             key="opening"
@@ -66,8 +78,13 @@ export default function WeddingPage({ config }: Props) {
       </AnimatePresence>
 
       {stage === 'invitation' && (
-        <div className="relative islamic-pattern-bg" style={{ backgroundColor: activeConfig.theme.background, '--wedding-background': activeConfig.theme.background } as React.CSSProperties}>
-          {/* Music Player - floating */}
+        <div
+          className="relative"
+          style={{
+            backgroundColor: activeConfig.theme.background,
+            '--wedding-background': activeConfig.theme.background,
+          } as React.CSSProperties}
+        >
           {activeConfig.musicUrl && (
             <MusicPlayer
               musicUrl={activeConfig.musicUrl}
@@ -77,56 +94,157 @@ export default function WeddingPage({ config }: Props) {
             />
           )}
 
-          {/* Share Button - floating */}
           <ShareButton config={activeConfig} />
 
-          {/* Main Invitation Card */}
+          {/* Main Invitation */}
           <section id="invitation">
             <WeddingInvitation config={activeConfig} />
           </section>
 
-          {/* Countdown */}
-          <section id="countdown" className="section-padding islamic-section-bg">
-            <Countdown weddingDateTime={activeConfig.weddingDateTime} title="Wedding Ceremony" />
+          {/* Wedding Ceremony Countdown */}
+          <section id="countdown" className="section-padding">
+            <Countdown
+              weddingDateTime={activeConfig.weddingDateTime}
+              title="Wedding Ceremony"
+            />
           </section>
 
-          <section className="section-padding islamic-section-bg">
-            <Countdown weddingDateTime={activeConfig.receptionDateTime} title="Wedding Reception" />
+          {/* Wedding Reception Countdown */}
+          <section className="section-padding">
+            <Countdown
+              weddingDateTime={activeConfig.receptionDateTime}
+              title="Wedding Reception"
+            />
           </section>
 
           <FloralDivider />
 
-          {/* Events Timeline */}
+          {/* Wedding Events */}
           <section id="events" className="section-padding">
             <EventTimeline events={activeConfig.events} />
           </section>
 
           <FloralDivider />
 
-          {/* Venue */}
-          <section id="venue" className="section-padding islamic-section-bg">
+          {/* Venue Information */}
+          <section id="venue" className="section-padding">
             <VenueSection venue={activeConfig.venue} />
           </section>
 
           <FloralDivider />
 
-          {/* QR Code */}
-          <section id="qr" className="section-padding">
-            <QRGenerator url={activeConfig.invitationUrl} config={activeConfig} />
+          {/* Dua Section */}
+          <section className="bg-[#f7f4eb] px-5 py-16 text-center md:py-20">
+            <motion.div
+              className="mx-auto max-w-3xl"
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <p className="section-eyebrow">
+                A Prayer for Our New Beginning
+              </p>
+
+              <h2 className="mt-4 font-serif-display text-4xl text-[#294b3c] md:text-5xl">
+                A Lifetime of Love & Barakah
+              </h2>
+
+              <div className="ornamental-divider mx-auto my-7">
+                <span>❧</span>
+              </div>
+
+              <p className="font-arabic text-3xl leading-loose text-[#294b3c] md:text-4xl">
+                بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+              </p>
+
+              <p className="mx-auto mt-5 max-w-2xl font-body text-lg italic leading-relaxed text-[#716a5a]">
+                May Allah bless you both, shower His blessings upon you,
+                and unite you in goodness.
+              </p>
+
+              <p className="mt-7 font-serif-display text-2xl text-[#78917a]">
+                Ameen.
+              </p>
+            </motion.div>
+          </section>
+
+          {/* Hosts Section */}
+          <section className="bg-[#e9e8dc] px-5 py-14 text-center">
+            <div className="mx-auto max-w-2xl">
+              <p className="section-eyebrow">
+                With the blessings of our families
+              </p>
+
+              <h2 className="mt-4 font-serif-display text-4xl text-[#294b3c]">
+                Hosted By
+              </h2>
+
+              <div className="ornamental-divider mx-auto my-6">
+                <span>❧</span>
+              </div>
+
+              <div className="grid gap-8 sm:grid-cols-2">
+                <div>
+                  <p className="section-eyebrow">Groom's Family</p>
+                  <h3 className="mt-3 font-serif-display text-2xl text-[#294b3c]">
+                    {activeConfig.groom.father}
+                  </h3>
+                  <p className="mt-1 font-body text-[#716a5a]">
+                    & {activeConfig.groom.mother}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="section-eyebrow">Bride's Family</p>
+                  <h3 className="mt-3 font-serif-display text-2xl text-[#294b3c]">
+                    {activeConfig.bride.father}
+                  </h3>
+                  <p className="mt-1 font-body text-[#716a5a]">
+                    & {activeConfig.bride.mother}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-8 font-body text-sm text-[#716a5a]">
+                For any information, please contact
+              </p>
+
+              <a
+                href={`tel:${activeConfig.contactNumber}`}
+                className="mt-2 inline-block font-serif-display text-xl text-[#294b3c] underline underline-offset-4"
+              >
+                {activeConfig.contactNumber}
+              </a>
+            </div>
+          </section>
+
+          <FloralDivider />
+
+          {/* RSVP Form */}
+          <section id="rsvp">
+            <RSVPForm />
           </section>
 
           {/* Footer */}
-          <footer className="text-center py-12 px-4">
-            <p className="font-script text-4xl gold-text mb-2">
+          <footer className="bg-[#173e31] px-5 py-12 text-center">
+            <p className="font-script text-4xl text-[#e5d3a7]">
               {activeConfig.groom.shortName} & {activeConfig.bride.shortName}
             </p>
-            <p className="font-body text-sm text-[#8B7355] tracking-widest uppercase">
+
+            <p className="mt-3 font-body text-sm uppercase tracking-widest text-[#e5dcc6]">
               {activeConfig.weddingDate} · {activeConfig.receptionDate}
             </p>
-            <div className="mt-6 flex justify-center">
-              <div className="w-24 h-px" style={{background: 'linear-gradient(90deg, transparent, #D4A017, transparent)'}} />
-            </div>
-            <p className="font-body text-xs text-[#D5C69F] mt-4">May Allah bless this union with love, mercy and barakah</p><p className="font-body text-sm text-[#D7BC77] mt-3">Contact: {activeConfig.contactNumber}</p>
+
+            <div className="mx-auto mt-6 h-px w-24 bg-[#b69d6a]" />
+
+            <p className="mt-5 font-body text-sm italic text-[#e5dcc6]">
+              May Allah bless this union with love, mercy and barakah.
+            </p>
+
+            <p className="mt-3 font-body text-xs text-[#cbb98c]">
+              With love, Antor & Nuri
+            </p>
           </footer>
         </div>
       )}
