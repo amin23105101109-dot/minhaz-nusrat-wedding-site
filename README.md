@@ -98,4 +98,6 @@ Made with ❤️ for beautiful Islamic wedding celebrations.
 4. Click **Save Changes**, then choose **View Invitation** to preview.
 5. Use **Export Settings** to download a JSON backup. You can import that backup later.
 
-**Storage note:** this starter admin panel saves to the current browser's local storage. It is intended for local editing and preview. It does not publish changes to public visitors or synchronize between devices. To make admin edits update the deployed public website, connect a secure database and authentication before deployment.
+**Storage note:** this starter admin panel saves to the current browser's local storage. It is intended for local editing and preview. It does not publish changes to public visitors or synchronize between devices. To make admin edits update the deployed public website, connect a secure database and authentication before deployment. 
+
+Deployment sync test - December 2026
